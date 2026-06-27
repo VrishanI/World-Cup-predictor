@@ -1,0 +1,8 @@
+[
+  {"fixtureId":"m1","homeOdds":2.15,"drawOdds":3.25,"awayOdds":3.4},
+  {"fixtureId":"m2","homeOdds":1.54,"drawOdds":4.1,"awayOdds":6.0},
+  {"fixtureId":"m3","homeOdds":1.71,"drawOdds":3.75,"awayOdds":5.1},
+  {"fixtureId":"m4","homeOdds":1.64,"drawOdds":3.85,"awayOdds":5.3},
+  {"fixtureId":"m5","homeOdds":2.02,"drawOdds":3.2,"awayOdds":3.75},
+  {"fixtureId":"m6","homeOdds":1.78,"drawOdds":3.55,"awayOdds":4.7}
+]

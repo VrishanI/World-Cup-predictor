@@ -1,0 +1,14 @@
+{
+  "A": ["United States", "Mexico", "Japan", "Ghana"],
+  "B": ["Argentina", "Poland", "South Korea", "Costa Rica"],
+  "C": ["France", "Denmark", "Nigeria", "New Zealand"],
+  "D": ["Brazil", "Switzerland", "Cameroon", "Canada"],
+  "E": ["Spain", "Morocco", "Serbia", "Saudi Arabia"],
+  "F": ["England", "Senegal", "Iran", "Panama"],
+  "G": ["Portugal", "Uruguay", "Australia", "Tunisia"],
+  "H": ["Netherlands", "Colombia", "Algeria", "Qatar"],
+  "I": ["Germany", "Ecuador", "Egypt", "Peru"],
+  "J": ["Belgium", "Croatia", "Paraguay", "Norway"],
+  "K": ["Italy", "Austria", "Ivory Coast", "Venezuela"],
+  "L": ["Chile", "Ukraine", "Turkey", "Sweden"]
+}

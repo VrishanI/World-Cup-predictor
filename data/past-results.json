@@ -1,0 +1,14 @@
+[
+  {"date":"2026-03-20","homeTeam":"Argentina","awayTeam":"Uruguay","homeGoals":2,"awayGoals":1},
+  {"date":"2026-03-21","homeTeam":"France","awayTeam":"Spain","homeGoals":1,"awayGoals":1},
+  {"date":"2026-03-22","homeTeam":"Brazil","awayTeam":"Colombia","homeGoals":3,"awayGoals":1},
+  {"date":"2026-03-22","homeTeam":"England","awayTeam":"Germany","homeGoals":2,"awayGoals":2},
+  {"date":"2026-03-23","homeTeam":"Portugal","awayTeam":"Netherlands","homeGoals":1,"awayGoals":0},
+  {"date":"2026-03-23","homeTeam":"Morocco","awayTeam":"Senegal","homeGoals":2,"awayGoals":1},
+  {"date":"2026-03-24","homeTeam":"United States","awayTeam":"Mexico","homeGoals":2,"awayGoals":0},
+  {"date":"2026-03-24","homeTeam":"Japan","awayTeam":"South Korea","homeGoals":1,"awayGoals":1},
+  {"date":"2026-03-25","homeTeam":"Italy","awayTeam":"Croatia","homeGoals":1,"awayGoals":0},
+  {"date":"2026-03-25","homeTeam":"Belgium","awayTeam":"Austria","homeGoals":2,"awayGoals":2},
+  {"date":"2026-03-26","homeTeam":"Canada","awayTeam":"Panama","homeGoals":1,"awayGoals":0},
+  {"date":"2026-03-26","homeTeam":"Nigeria","awayTeam":"Ghana","homeGoals":1,"awayGoals":1}
+]
