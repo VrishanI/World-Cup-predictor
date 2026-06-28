@@ -26,6 +26,24 @@ export default async function MatchesPage() {
       index
   );
 
+  function MatchGrid({ items }: { items: typeof completedToday }) {
+    if (items.length === 0) {
+      return (
+        <div className="glass rounded-[24px] p-6 text-sm leading-7 text-mist/75 shadow-card">
+          No matches in this section right now.
+        </div>
+      );
+    }
+
+    return (
+      <div className="grid gap-6 xl:grid-cols-2">
+        {items.map((prediction) => (
+          <MatchCard key={prediction.fixture.id} prediction={prediction} />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <main className="space-y-10">
       <SectionHeading
@@ -89,9 +107,7 @@ export default async function MatchesPage() {
           title={`${matchCenter.todayLabel} results`}
           description="These fixtures are rechecked on each page load so finished matches can move automatically into the graded bucket when the source updates."
         />
-        {completedToday.map((prediction) => (
-          <MatchCard key={prediction.fixture.id} prediction={prediction} />
-        ))}
+        <MatchGrid items={completedToday} />
       </section>
 
       <section className="space-y-6">
@@ -104,9 +120,7 @@ export default async function MatchesPage() {
           }
           description="If a kickoff has passed but a final score is not available yet, the site marks the match as live instead of leaving it frozen as upcoming."
         />
-        {liveOrUpcomingToday.map((prediction) => (
-          <MatchCard key={prediction.fixture.id} prediction={prediction} />
-        ))}
+        <MatchGrid items={liveOrUpcomingToday} />
       </section>
 
       <section className="space-y-6">
@@ -115,9 +129,7 @@ export default async function MatchesPage() {
           title={`${matchCenter.tomorrowLabel} fixtures`}
           description="Tomorrow's slate is calculated relative to the current date now, so the page doesn't get stuck on yesterday's headings."
         />
-        {tomorrow.map((prediction) => (
-          <MatchCard key={prediction.fixture.id} prediction={prediction} />
-        ))}
+        <MatchGrid items={tomorrow} />
       </section>
 
       <section className="space-y-6">
@@ -126,9 +138,7 @@ export default async function MatchesPage() {
           title="Previously graded results"
           description="Completed matches from earlier days stay visible below so the site keeps a running scorecard of model performance over time."
         />
-        {earlierCompleted.map((prediction) => (
-          <MatchCard key={prediction.fixture.id} prediction={prediction} />
-        ))}
+        <MatchGrid items={earlierCompleted} />
       </section>
     </main>
   );

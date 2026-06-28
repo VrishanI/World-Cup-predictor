@@ -1,6 +1,5 @@
 import { unstable_noStore as noStore } from "next/cache";
-import { featuredFixtures } from "@/lib/data";
-import { withLiveFixtureUpdates } from "@/lib/live-fixtures";
+import { getLiveTournamentFixtures } from "@/lib/live-fixtures";
 import { predictMatch } from "@/lib/model";
 import type { EvaluatedMatchPrediction, MatchOutcome, MatchPrediction } from "@/lib/types";
 
@@ -63,7 +62,7 @@ function formatLongDate(dateKey: string) {
 export async function getMatchCenter() {
   noStore();
 
-  const currentFixtures = await withLiveFixtureUpdates(featuredFixtures);
+  const currentFixtures = await getLiveTournamentFixtures();
   const predictions = currentFixtures
     .map(predictMatch)
     .map(evaluatePrediction)

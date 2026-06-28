@@ -1,4 +1,4 @@
-import { getTeamByName } from "@/lib/data";
+import { getTeamByNameOrFallback } from "@/lib/data";
 import type {
   FeatureContribution,
   Fixture,
@@ -159,8 +159,8 @@ function buildExplanation(
 }
 
 export function predictMatch(input: Fixture): MatchPrediction {
-  const homeTeam = getTeamByName(input.homeTeam);
-  const awayTeam = getTeamByName(input.awayTeam);
+  const homeTeam = getTeamByNameOrFallback(input.homeTeam);
+  const awayTeam = getTeamByNameOrFallback(input.awayTeam);
   const features = buildFeatureContributions(homeTeam, awayTeam, input);
   const expected = expectedGoals(homeTeam, awayTeam, input);
   const { probabilities, bestScore } = deriveProbabilities(expected.home, expected.away);

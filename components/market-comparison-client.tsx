@@ -15,6 +15,17 @@ export function MarketComparisonClient({
   const [drawOdds, setDrawOdds] = useState("3.25");
   const [awayOdds, setAwayOdds] = useState("3.60");
 
+  if (fixtures.length === 0) {
+    return (
+      <div className="glass rounded-[28px] p-6 shadow-card">
+        <p className="text-sm leading-7 text-mist/75">
+          No upcoming fixtures are available right now. When the live schedule source returns the
+          next slate, this comparison tool will populate automatically.
+        </p>
+      </div>
+    );
+  }
+
   const selectedFixture = fixtures.find((fixture) => fixture.id === fixtureId) ?? fixtures[0];
 
   const comparison = selectedFixture

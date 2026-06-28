@@ -4,12 +4,23 @@ import oddsRows from "@/data/odds-sample.json";
 import pastResults from "@/data/past-results.json";
 import teams from "@/data/teams.json";
 import type { Fixture, OddsRow, Team } from "@/lib/types";
+import { slugify } from "@/lib/utils";
 
-const teamRows = teams as Team[];
+const rawTeamRows = teams as Team[];
 const fixtureRows = fixtures as Fixture[];
 const odds = oddsRows as OddsRow[];
 
+const uniqueTeamMap = new Map<string, Team>();
+for (const team of rawTeamRows) {
+  if (!uniqueTeamMap.has(team.name)) {
+    uniqueTeamMap.set(team.name, team);
+  }
+}
+
+const teamRows = [...uniqueTeamMap.values()];
+
 export const allTeams = teamRows;
+export const fallbackFixtures = fixtureRows;
 export const featuredFixtures = fixtureRows;
 export const sampleOdds = odds;
 export const historicalResults = pastResults as Array<Record<string, string | number>>;
@@ -24,6 +35,26 @@ export function getTeamByName(name: string) {
     throw new Error(`Unknown team: ${name}`);
   }
   return team;
+}
+
+export function getTeamByNameOrFallback(name: string): Team {
+  const known = teamByName.get(name);
+  if (known) {
+    return known;
+  }
+
+  return {
+    name,
+    slug: slugify(name),
+    group: "?",
+    region: "Global",
+    elo: 1700,
+    fifaRank: 48,
+    attack: 1.02,
+    defense: 1.02,
+    form: 0.5,
+    xg: 1.05
+  };
 }
 
 export function getGroupTeams(group: string) {
