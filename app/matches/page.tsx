@@ -1,7 +1,8 @@
 import { MatchCard } from "@/components/match-card";
+import { PredictionHistoryTable } from "@/components/prediction-history-table";
 import { SectionHeading } from "@/components/section-heading";
 import { getMatchCenter } from "@/lib/match-center";
-import { formatPct } from "@/lib/utils";
+import { formatDecimal, formatPct } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -86,6 +87,16 @@ export default async function MatchesPage() {
               <p className="text-4xl font-semibold">{formatPct(matchCenter.accuracy)}</p>
             </div>
             <div className="flex justify-between text-sm text-mist/75">
+              <span>Brier score</span>
+              <span>
+                {matchCenter.brierScore === null ? "Pending" : formatDecimal(matchCenter.brierScore)}
+              </span>
+            </div>
+            <div className="flex justify-between text-sm text-mist/75">
+              <span>Log loss</span>
+              <span>{matchCenter.logLoss === null ? "Pending" : formatDecimal(matchCenter.logLoss)}</span>
+            </div>
+            <div className="flex justify-between text-sm text-mist/75">
               <span>Correct picks</span>
               <span>{matchCenter.correctCount}</span>
             </div>
@@ -130,6 +141,15 @@ export default async function MatchesPage() {
           description="Tomorrow's slate is calculated relative to the current date now, so the page doesn't get stuck on yesterday's headings."
         />
         <MatchGrid items={tomorrow} />
+      </section>
+
+      <section className="space-y-6">
+        <SectionHeading
+          eyebrow="Prediction history"
+          title="Pre-kickoff forecast log"
+          description="This table stores the model's forecast before kickoff, then resolves the entry when final results arrive. That keeps the evaluation honest instead of grading only today's live view."
+        />
+        <PredictionHistoryTable entries={matchCenter.predictionHistory} />
       </section>
 
       <section className="space-y-6">

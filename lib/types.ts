@@ -100,3 +100,35 @@ export type TournamentSimulation = {
   teams: TeamSimulationResult[];
   sampleBracket: BracketMatch[];
 };
+
+export type PredictionHistoryEntry = {
+  fixtureId: string;
+  loggedAt: string;
+  kickoff?: string;
+  stage: string;
+  group?: string;
+  homeTeam: string;
+  awayTeam: string;
+  venue: string;
+  probabilities: MatchProbabilities;
+  expectedGoals: {
+    home: number;
+    away: number;
+  };
+  predictedOutcome: MatchOutcome;
+  confidence: "High" | "Medium" | "Low";
+  confidenceScore: number;
+  actualHomeGoals?: number;
+  actualAwayGoals?: number;
+  actualOutcome?: MatchOutcome;
+  resolvedAt?: string;
+  verdict: "correct" | "incorrect" | "pending";
+};
+
+export type ModelMetrics = {
+  gradedCount: number;
+  correctCount: number;
+  accuracy: number;
+  brierScore: number | null;
+  logLoss: number | null;
+};

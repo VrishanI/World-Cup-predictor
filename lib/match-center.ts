@@ -1,6 +1,7 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { getLiveTournamentFixtures } from "@/lib/live-fixtures";
 import { predictMatch } from "@/lib/model";
+import { calculateModelMetrics, syncPredictionHistory } from "@/lib/prediction-history";
 import type { EvaluatedMatchPrediction, MatchOutcome, MatchPrediction } from "@/lib/types";
 
 function outcomeFromScores(homeGoals: number, awayGoals: number): MatchOutcome {
@@ -75,8 +76,8 @@ export async function getMatchCenter() {
   const completed = predictions.filter((prediction) => prediction.fixture.status === "completed");
   const live = predictions.filter((prediction) => prediction.fixture.status === "live");
   const upcoming = predictions.filter((prediction) => prediction.fixture.status !== "completed");
-  const graded = completed.filter((prediction) => prediction.verdict !== "pending");
-  const correct = graded.filter((prediction) => prediction.verdict === "correct").length;
+  const predictionHistory = await syncPredictionHistory(predictions);
+  const metrics = calculateModelMetrics(predictionHistory);
   const todayKey = getDateKey();
   const tomorrowDate = new Date(`${todayKey}T12:00:00-07:00`);
   tomorrowDate.setDate(tomorrowDate.getDate() + 1);
@@ -96,8 +97,11 @@ export async function getMatchCenter() {
     completed,
     live,
     upcoming,
-    gradedCount: graded.length,
-    correctCount: correct,
-    accuracy: graded.length === 0 ? 0 : correct / graded.length
+    predictionHistory,
+    gradedCount: metrics.gradedCount,
+    correctCount: metrics.correctCount,
+    accuracy: metrics.accuracy,
+    brierScore: metrics.brierScore,
+    logLoss: metrics.logLoss
   };
 }
